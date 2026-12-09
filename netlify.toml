@@ -152,9 +152,15 @@
   to = "/events/"
   status = 301
 
-# Old per-show ticket URLs. Does not match /events/ itself.
+# Old per-show ticket URLs. A trailing splat does not match these on Netlify.
+# :slug requires a path segment, so /events/ itself is unchanged.
 [[redirects]]
-  from = "/events/*"
+  from = "/events/:slug"
+  to = "/events/"
+  status = 301
+
+[[redirects]]
+  from = "/events/:slug/*"
   to = "/events/"
   status = 301
 
