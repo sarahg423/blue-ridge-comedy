@@ -10,7 +10,7 @@
 # kind: "show" or "class"
 # url: a path on this site ("/classes/") or a full https link
 # price: number of US dollars, only when a price is real
-# offerUrl: checkout or signup link when it is not the same as url
+# Class payment is squareClassLink in src/_data/site.js, not this file.
 #
 # The live Blue Ridge calendar (checked December 9, 2026) listed no shows
 # from November 2026 through July 2027. Add area shows here as they are booked.
@@ -63,5 +63,4 @@
   kind: class
   url: "/classes/"
   price: 150
-  offerUrl: "https://venmo.com/shawncarter1981?txn=pay&amount=150.00&note=StandupClass"
   summary: "Six-week stand-up class taught by Shawn Carter. Limited-time price of $150. Students are invited to perform in a graduation show. After you pay, email scartercomedy@gmail.com."

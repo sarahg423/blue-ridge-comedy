@@ -1,63 +1,16 @@
 ---
 layout: base.njk
-title: "Blue Ridge Comedy Festival | Bristol, TN"
-description: "The Blue Ridge Comedy Festival brings comics from around the country to Bristol, Tennessee. The latest published edition was December 11–14, 2025."
+title: "Blue Ridge Comedy Festival"
+description: "The Blue Ridge Comedy Festival will return. Details coming soon."
 permalink: /festival/
-ogImage: /assets/images/festival-2025.jpg
 ---
 <section class="page-hero">
   <div class="wrap">
     <p class="kicker">Bristol, Tennessee</p>
     <h1>Blue Ridge Comedy Festival</h1>
-    <p class="lede">Comics from 15 states came to rooms around Bristol for the edition published for December 11–14, 2025. Tickets were sold per show, and VIP passes also covered the social events, including karaoke.</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <img class="banner" src="/assets/images/festival-2025.jpg" width="1600" height="610" alt="Blue Ridge Comedy Festival 2025, Bristol, Tennessee.">
-    <div class="todo">
-      <p><strong>TODO</strong> — next festival dates are not on the live site. The menu link for 2026 submissions (<code>/submissions/blue-ridge-comedy-festival-2026</code>) returns a 404. This page keeps the December 11–14, 2025 edition, which is the latest one published.</p>
+    <p class="lede">The Blue Ridge Comedy Festival will return — details coming soon.</p>
+    <div class="button-row">
+      <a class="btn btn-primary" href="/about/#contact">Stay in the loop</a>
     </div>
-
-    <h2>2025 schedule</h2>
-    <table class="schedule">
-      <tbody>
-        <tr>
-          <th scope="row">Thursday</th>
-          <td>6:00 PM Bristol Hotel · 7:30 PM English Street room · 9:30 PM Axe and Ale House</td>
-        </tr>
-        <tr>
-          <th scope="row">Friday</th>
-          <td>6:00 PM Holler House · 7:30 PM English Street room · 9:30 PM Axe and Ale House</td>
-        </tr>
-        <tr>
-          <th scope="row">Saturday</th>
-          <td>7:30 PM English Street room · 10:00 PM karaoke at that room</td>
-        </tr>
-        <tr>
-          <th scope="row">Sunday</th>
-          <td>TBD on the published schedule</td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="note">Dates were December 11–14, 2025. Sponsors named on the festival overview: Renasant Bank, The Bristol Hotel, HollerHouse NeoAppalachian Art + Craft, and Axe &amp; Ale House.</p>
-
-    <h2>2025 lineup</h2>
-    <div class="lineup">
-      {% for comic in lineup %}
-      <article class="comic">
-        <h3>{{ comic.name }}</h3>
-        {% if comic.from %}<p class="from">{{ comic.from }}</p>{% endif %}
-        {% if comic.bio %}
-        <details>
-          <summary>Bio</summary>
-          {{ comic.bio | paragraphs | safe }}
-        </details>
-        {% endif %}
-      </article>
-      {% endfor %}
-    </div>
-    <p><a class="btn btn-ghost" href="/about/#contact">Ask about the next festival</a></p>
   </div>
 </section>

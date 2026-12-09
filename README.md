@@ -15,7 +15,7 @@ The English Street club is closed. Blue Ridge Comedy still produces comedy shows
 
 `netlify.toml` is the source of truth for the build and for 301 redirects from the old StandUpTix URLs. In the Netlify UI, set the primary domain to `blueridgecomedy.com` (www redirects to the apex).
 
-After the site is linked, turn on **Forms → Enable form detection** and redeploy. The contact form (`contact`) and the footer list (`newsletter`) are plain HTML forms with `data-netlify="true"`. Class signup stays on the Venmo link. Improv stays on the Google interest form and the Square link. Booking Shawn goes to [shawncartercomedy.com/contact](https://shawncartercomedy.com/contact/).
+After the site is linked, turn on **Forms → Enable form detection** and redeploy. The contact form (`contact`) and the footer list (`newsletter`) are plain HTML forms with `data-netlify="true"`. Stand-up class payment is `squareClassLink` in `src/_data/site.js`. Leave it empty until the Square URL exists; the signup button then opens the contact form. Booking Shawn goes to [shawncartercomedy.com/contact](https://shawncartercomedy.com/contact/).
 
 ## Edit upcoming events
 
@@ -33,11 +33,11 @@ npm start
 ## Pages
 
 - `/` Home
-- `/classes/` Stand-up and improv
-- `/festival/` Blue Ridge Comedy Festival
+- `/classes/` Stand-Up Comedy 101
+- `/festival/` Coming soon
 - `/sudden-jest/` Comedy game show
 - `/events/` Upcoming events
 - `/about/` About and contact
 - `/book-shawn-carter/` Book Shawn Carter
 
-Copy is taken from the live StandUpTix site and from shawncartercomedy.com. Yellow TODO notes mark facts that were not published (class meeting place, next festival dates, next Sudden Jest date, and whether the old phone and inbox are still active).
+Copy is taken from the live StandUpTix site and from shawncartercomedy.com. Yellow TODO notes mark facts that were not published (class meeting place, the Square payment link, the next Sudden Jest date, and whether the old phone and inbox are still active). The festival page is a coming-soon notice.

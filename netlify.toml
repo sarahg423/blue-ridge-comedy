@@ -29,12 +29,12 @@
 
 [[redirects]]
   from = "/pages/improv-classes"
-  to = "/classes/#improv"
+  to = "/classes/"
   status = 301
 
 [[redirects]]
   from = "/pages/improv-classes/"
-  to = "/classes/#improv"
+  to = "/classes/"
   status = 301
 
 [[redirects]]
