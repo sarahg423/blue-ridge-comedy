@@ -20,7 +20,7 @@
   date: "2026-10-02"
   time: "20:00"
   timeLabel: "8:00 PM"
-  venue: "Blue Ridge Comedy Club, 560 English St"
+  venue: "560 English St"
   city: "Bristol, TN"
   kind: show
   url: "/sudden-jest/"
@@ -30,7 +30,7 @@
   date: "2026-10-03"
   time: "20:00"
   timeLabel: "8:00 PM"
-  venue: "Blue Ridge Comedy Club, 560 English St"
+  venue: "560 English St"
   city: "Bristol, TN"
   kind: show
   url: "/events/"
@@ -40,7 +40,7 @@
   date: "2026-10-23"
   time: "20:00"
   timeLabel: "8:00 PM"
-  venue: "Blue Ridge Comedy Club, 560 English St"
+  venue: "560 English St"
   city: "Bristol, TN"
   kind: show
   url: "/about/"
@@ -50,7 +50,7 @@
   date: "2026-10-24"
   time: "20:00"
   timeLabel: "8:00 PM"
-  venue: "Blue Ridge Comedy Club, 560 English St"
+  venue: "560 English St"
   city: "Bristol, TN"
   kind: show
   url: "/about/"

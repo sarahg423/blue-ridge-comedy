@@ -100,8 +100,16 @@ a:hover {
 }
 
 .brand img {
-  width: 11.5rem;
+  width: 4.25rem;
+  height: 4.25rem;
+}
+
+.footer-logo {
+  width: 7.5rem;
   height: auto;
+  display: block;
+  margin: 0 0 0.8rem;
+  border-radius: 10px;
 }
 
 .nav-toggle {
@@ -285,6 +293,25 @@ h1 {
   margin: 0 0 1.1rem;
   max-width: 44rem;
   color: var(--muted);
+}
+
+.feature {
+  background:
+    linear-gradient(135deg, rgba(121, 189, 233, 0.16), rgba(206, 99, 206, 0.12)),
+    var(--panel);
+  border: 1px solid var(--sky);
+  border-radius: 18px;
+  padding: 1.4rem 1.45rem 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.feature h2 {
+  margin: 0.15rem 0 0.6rem;
+}
+
+.feature p {
+  max-width: 46rem;
+  margin: 0 0 0.8rem;
 }
 
 .cards {
