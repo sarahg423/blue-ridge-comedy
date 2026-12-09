@@ -1,0 +1,22 @@
+{% set upcoming = events | upcoming %}
+{% if upcoming.length %}
+<ul class="event-list">
+  {% for event in upcoming %}
+  <li class="event">
+    <div class="when">
+      <time datetime="{{ event.date | ymd }}">{{ event.date | prettyDate }}</time>
+      {% if event.timeLabel %}<div>{{ event.timeLabel }}</div>{% endif %}
+    </div>
+    <div>
+      <p class="tag">{{ "Class" if event.kind == "class" else "Show" }}</p>
+      <h3><a href="{{ event.url }}">{{ event.title }}</a></h3>
+      {% if event.venue %}<p>{{ event.venue }}{% if event.city %} · {{ event.city }}{% endif %}</p>{% elif event.city %}<p>{{ event.city }}</p>{% endif %}
+      <p>{{ event.summary }}</p>
+      {% if event.price %}<p>${{ event.price }}</p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="todo"><strong>TODO:</strong> No upcoming events are in the list. Add shows in <code>src/_data/events.yaml</code>. The live calendar had nothing listed from November 2026 through July 2027.</p>
+{% endif %}

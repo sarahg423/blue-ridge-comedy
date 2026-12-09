@@ -1,0 +1,58 @@
+---
+layout: base.njk
+title: "Blue Ridge Comedy | Classes, Festival, and Shows in Bristol, TN"
+description: "Blue Ridge Comedy in Bristol, Tennessee. The English Street club has closed. Stand-up classes, the comedy festival, Sudden Jest, and upcoming area shows."
+permalink: /
+---
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Bristol, Tennessee</p>
+    <h1>Classes, a festival, and a game show.</h1>
+    <p class="lede">The club at 560 English Street has closed. Farewell shows were October 23 and 24, 2026. Blue Ridge Comedy is still teaching stand-up, running the comedy festival, and putting on Sudden Jest.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/classes/">Comedy classes</a>
+      <a class="btn btn-ghost" href="/events/">Upcoming events</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap cards">
+    <article class="card">
+      <p class="tag">Starts January 6, 2027</p>
+      <h2>Stand-up classes</h2>
+      <p>Stand-Up Comedy 101 is a six-week course taught by Shawn Carter. Limited-time price of $150. Every student is invited to a graduation show. Improv with Maggie Carpenter is scheduled when enough people ask for it.</p>
+      <a class="more" href="/classes/">Class details</a>
+    </article>
+    <article class="card">
+      <p class="tag">Bristol, TN</p>
+      <h2>Comedy festival</h2>
+      <p>The Blue Ridge Comedy Festival brings comics from around the country to rooms around Bristol. The latest published edition was December 11–14, 2025, with performers from 15 states.</p>
+      <a class="more" href="/festival/">Festival lineup</a>
+    </article>
+    <article class="card">
+      <p class="tag">Game show</p>
+      <h2>Sudden Jest</h2>
+      <p>Part trivia night, part comedy show. Fast trivia, stand-up, a spelling bee, off-the-cuff debates, and the audience in the mix. Private dates are booked through Shawn Carter.</p>
+      <a class="more" href="/sudden-jest/">How the show works</a>
+    </article>
+    <article class="card">
+      <p class="tag">Comedian</p>
+      <h2>Book Shawn Carter</h2>
+      <p>Shawn Carter is a stand-up from Rockland, Massachusetts, based in Bristol. Two albums, both #1 on iTunes Comedy. Clubs, theaters, festivals, and private events.</p>
+      <a class="more" href="/book-shawn-carter/">Booking page</a>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Upcoming</h2>
+    <p class="section-intro">Shows and classes that are still ahead. Past dates come off the site the next time it is published.</p>
+    {% set upcoming = events | upcoming %}
+    {% if upcoming.length %}
+    <script type="application/ld+json">{{ upcoming | eventsJsonLd(site.url) | safe }}</script>
+    {% endif %}
+    {% include "partials/events.njk" %}
+  </div>
+</section>

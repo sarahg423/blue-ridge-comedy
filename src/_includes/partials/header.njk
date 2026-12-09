@@ -1,0 +1,20 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <img src="/assets/images/logo.png" alt="Blue Ridge Comedy" width="1218" height="460">
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label class="nav-toggle-label" for="nav-toggle"><span></span></label>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Home</a></li>
+        <li><a href="/classes/" {% if page.url == "/classes/" %}aria-current="page"{% endif %}>Classes</a></li>
+        <li><a href="/festival/" {% if page.url == "/festival/" %}aria-current="page"{% endif %}>Festival</a></li>
+        <li><a href="/sudden-jest/" {% if page.url == "/sudden-jest/" %}aria-current="page"{% endif %}>Sudden Jest</a></li>
+        <li><a href="/events/" {% if page.url == "/events/" %}aria-current="page"{% endif %}>Events</a></li>
+        <li><a href="/about/" {% if page.url == "/about/" %}aria-current="page"{% endif %}>About</a></li>
+        <li><a href="/book-shawn-carter/" {% if page.url == "/book-shawn-carter/" %}aria-current="page"{% endif %}>Book Shawn</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

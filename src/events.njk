@@ -1,0 +1,26 @@
+---
+layout: base.njk
+title: "Upcoming Comedy Events | Blue Ridge Comedy"
+description: "Comedy events around Bristol, Tennessee, including Blue Ridge Comedy classes and shows. Past dates are hidden when the site is built."
+permalink: /events/
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Bristol and the surrounding area</p>
+    <h1>Upcoming events</h1>
+    <p class="lede">Shows and classes with a date still ahead. The list is a file in the site, so adding or removing a night is an edit, not a database.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {% set upcoming = events | upcoming %}
+    {% if upcoming.length %}
+    <script type="application/ld+json">{{ events | eventsJsonLd(site.url) | safe }}</script>
+    {% endif %}
+    {% include "partials/events.njk" %}
+    <div class="todo">
+      <p><strong>TODO</strong> — the Blue Ridge calendar had no shows listed from November 2026 through July 2027. Area shows (other rooms, other comics) can be added in <code>src/_data/events.yaml</code>. Anything dated before today in US Eastern time is left in that file and left off this page at the next build.</p>
+    </div>
+  </div>
+</section>

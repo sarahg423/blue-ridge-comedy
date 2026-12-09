@@ -1,0 +1,44 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>Blue Ridge Comedy</h2>
+      <p class="fine">Classes, the comedy festival, Sudden Jest, and shows around Bristol, Tennessee. The club at 560 English Street has closed.</p>
+      <p class="fine">
+        <a href="{{ site.phoneHref }}">{{ site.phoneDisplay }}</a><br>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      </p>
+      <p class="fine">Former club: {{ site.formerAddress }}</p>
+    </div>
+    <div>
+      <h2>On this site</h2>
+      <ul>
+        <li><a href="/classes/">Comedy classes</a></li>
+        <li><a href="/festival/">Comedy festival</a></li>
+        <li><a href="/sudden-jest/">Sudden Jest</a></li>
+        <li><a href="/events/">Upcoming events</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/about/#contact">Contact</a></li>
+        <li><a href="/book-shawn-carter/">Book Shawn Carter</a></li>
+        <li><a href="{{ site.shawnUrl }}">shawncartercomedy.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Updates</h2>
+      <p class="fine">Email for class news, the festival, and Sudden Jest dates.</p>
+      <form name="newsletter" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="newsletter">
+        <p class="hp"><label>Don’t fill this out: <input name="bot-field"></label></p>
+        <label>Email
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+        <button class="btn btn-sky" type="submit">Subscribe</button>
+      </form>
+      <ul>
+        {% for item in site.social %}
+        <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">© 2026 Blue Ridge Comedy. All rights reserved.</div>
+</footer>
