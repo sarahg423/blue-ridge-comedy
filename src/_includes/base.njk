@@ -37,7 +37,6 @@
     "name": {{ site.name | json | safe }},
     "url": {{ site.url | json | safe }},
     "logo": "{{ site.url }}/assets/images/logo-square.png",
-    "email": {{ site.email | json | safe }},
     "areaServed": "Bristol, TN",
     "sameAs": [
       "https://www.facebook.com/BlueRidgeComedyClub",
@@ -55,5 +54,21 @@
     {{ content | safe }}
   </main>
   {% include "partials/footer.njk" %}
+  <script>
+    (function () {
+      var codes = [109, 111, 99, 46, 121, 100, 101, 109, 111, 99, 101, 103, 100, 105, 114, 101, 117, 108, 98, 64, 111, 102, 110, 105];
+      document.querySelectorAll(".show-email").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var address = codes.slice().reverse().map(function (code) {
+            return String.fromCharCode(code);
+          }).join("");
+          var link = document.createElement("a");
+          link.href = "mailto:" + address;
+          link.textContent = address;
+          button.replaceWith(link);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

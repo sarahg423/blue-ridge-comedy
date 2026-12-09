@@ -1,7 +1,6 @@
 module.exports = {
   name: "Blue Ridge Comedy",
   url: "https://blueridgecomedy.com",
-  email: "info@blueridgecomedy.com",
   shawnUrl: "https://shawncartercomedy.com",
   shawnBookingUrl: "https://shawncartercomedy.com/contact/",
   // Stand-Up Comedy 101 checkout. Leave empty to send Sign up & pay to /about/#contact.
