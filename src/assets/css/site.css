@@ -192,6 +192,95 @@ main {
   padding-bottom: 4rem;
 }
 
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3.25rem;
+  width: min(40rem, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 4.5rem 0 5rem;
+}
+
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.home-logo {
+  width: min(10.5rem, 52vw);
+  height: auto;
+}
+
+.home h1 {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.home-hero p {
+  margin: 0;
+  max-width: 26rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.home-choices {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.home-choices a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 7.25rem;
+  padding: 1.35rem 1rem;
+  text-decoration: none;
+  color: var(--cream);
+  border: 1px solid rgba(121, 189, 233, 0.28);
+  border-radius: 18px;
+  background: transparent;
+}
+
+.home-choices a:hover {
+  border-color: var(--sky);
+  color: var(--cream);
+}
+
+.home-choices span {
+  font-size: 1.35rem;
+  font-weight: 550;
+}
+
+.home-choices small {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.home-quiet {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.home-quiet a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.home-quiet a:hover {
+  color: var(--sky);
+}
+
 .hero {
   padding: 2.5rem 0 1.5rem;
 }
@@ -629,6 +718,21 @@ textarea:focus {
 .note {
   font-size: 0.95rem;
   color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .home {
+    gap: 2.5rem;
+    padding: 2.75rem 0 3.5rem;
+  }
+
+  .home-choices {
+    grid-template-columns: 1fr;
+  }
+
+  .home-choices a {
+    min-height: 5.75rem;
+  }
 }
 
 @media (max-width: 860px) {

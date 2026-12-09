@@ -1,73 +1,38 @@
 ---
 layout: base.njk
-title: "Blue Ridge Comedy | Classes, Festival, and Shows in Bristol, TN"
-description: "Blue Ridge Comedy in Bristol, Tennessee. The English Street club has closed. They still produce comedy shows around the region, plus stand-up classes, the comedy festival, and Sudden Jest."
+title: "Blue Ridge Comedy"
+description: "Blue Ridge Comedy offers classes and produces shows around the region."
 permalink: /
 ---
-<section class="hero">
-  <div class="wrap">
-    <p class="kicker">Bristol, Tennessee</p>
-    <h1>Classes, shows, a festival, and a game show.</h1>
-    <p class="lede">The club at 560 English Street has closed. Farewell shows were October 23 and 24, 2026. Blue Ridge Comedy still produces comedy shows around the region, teaches stand-up, runs the festival, and puts on Sudden Jest.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="/events/">Upcoming shows</a>
-      <a class="btn btn-ghost" href="/classes/">Comedy classes</a>
-    </div>
-  </div>
-</section>
+<div class="home">
+  <section class="home-hero">
+    <img class="home-logo" src="/assets/images/logo-circle-header.png" alt="" width="447" height="447">
+    <h1>Welcome</h1>
+    <p>Blue Ridge Comedy offers classes and produces shows around the region.</p>
+  </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="feature">
-      <p class="tag">Still producing</p>
-      <h2>Comedy shows around the region</h2>
-      <p>The English Street room is closed. Blue Ridge Comedy still books comics and produces the show in a space you already have: a rented event space, a company office, or a theater at your college. They find the lineup, and they can bring sound equipment or use a system that is already set up.</p>
-      <p>That booking covers a night out with friends and parties — employee appreciation, birthday, bachelor, anniversary, graduation, or retirement — and corporate live shows.</p>
-      <div class="button-row">
-        <a class="btn btn-primary" href="/events/">See upcoming events</a>
-        <a class="btn btn-ghost" href="/about/#contact">Book a private show</a>
-      </div>
-    </div>
-  </div>
-</section>
+  <nav class="home-choices" aria-label="Explore">
+    <a href="/classes/">
+      <span>Classes</span>
+      <small>Stand-up and improv</small>
+    </a>
+    <a href="/events/">
+      <span>Events</span>
+      <small>Shows around the region</small>
+    </a>
+    <a href="/festival/">
+      <span>Festival</span>
+      <small>Comedy in Bristol</small>
+    </a>
+    <a href="/sudden-jest/">
+      <span>Sudden Jest</span>
+      <small>A comedy game show</small>
+    </a>
+  </nav>
 
-<section class="section">
-  <div class="wrap cards">
-    <article class="card">
-      <p class="tag">Starts January 6, 2027</p>
-      <h2>Stand-up classes</h2>
-      <p>Stand-Up Comedy 101 is a six-week course taught by Shawn Carter. Limited-time price of $150. Every student is invited to a graduation show. Improv with Maggie Carpenter is scheduled when enough people ask for it.</p>
-      <a class="more" href="/classes/">Class details</a>
-    </article>
-    <article class="card">
-      <p class="tag">Bristol, TN</p>
-      <h2>Comedy festival</h2>
-      <p>The Blue Ridge Comedy Festival brings comics from around the country to rooms around Bristol. The latest published edition was December 11–14, 2025, with performers from 15 states.</p>
-      <a class="more" href="/festival/">Festival lineup</a>
-    </article>
-    <article class="card">
-      <p class="tag">Game show</p>
-      <h2>Sudden Jest</h2>
-      <p>Part trivia night, part comedy show. Fast trivia, stand-up, a spelling bee, off-the-cuff debates, and the audience in the mix. Private dates are booked through Shawn Carter.</p>
-      <a class="more" href="/sudden-jest/">How the show works</a>
-    </article>
-    <article class="card">
-      <p class="tag">Comedian</p>
-      <h2>Book Shawn Carter</h2>
-      <p>Shawn Carter is a stand-up from Rockland, Massachusetts, based in Bristol. Two albums, both #1 on iTunes Comedy. Clubs, theaters, festivals, and private events.</p>
-      <a class="more" href="/book-shawn-carter/">Booking page</a>
-    </article>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <h2>Upcoming</h2>
-    <p class="section-intro">Shows and classes that are still ahead. Past dates come off the site the next time it is published.</p>
-    {% set upcoming = events | upcoming %}
-    {% if upcoming.length %}
-    <script type="application/ld+json">{{ upcoming | eventsJsonLd(site.url) | safe }}</script>
-    {% endif %}
-    {% include "partials/events.njk" %}
-  </div>
-</section>
+  <p class="home-quiet">
+    <a href="/book-shawn-carter/">Book Shawn Carter</a>
+    <span aria-hidden="true">·</span>
+    <a href="/about/#contact">Contact</a>
+  </p>
+</div>
