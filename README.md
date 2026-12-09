@@ -2,7 +2,7 @@
 
 Static site for [blueridgecomedy.com](https://blueridgecomedy.com). Eleventy, deployed on Netlify from this GitHub repo.
 
-The English Street club is closed. Blue Ridge Comedy still produces comedy shows in a space the client already has. This site also promotes comedy classes, the Blue Ridge Comedy Festival, Sudden Jest, area shows, and booking Shawn Carter.
+The club is closed. Blue Ridge Comedy still produces comedy shows in a space the client already has. This site also promotes comedy classes, the Blue Ridge Comedy Festival, Sudden Jest, area shows, and booking Shawn Carter.
 
 ## Netlify
 

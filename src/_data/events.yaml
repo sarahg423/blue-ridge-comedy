@@ -20,7 +20,6 @@
   date: "2026-10-02"
   time: "20:00"
   timeLabel: "8:00 PM"
-  venue: "560 English St"
   city: "Bristol, TN"
   kind: show
   url: "/sudden-jest/"
@@ -30,7 +29,6 @@
   date: "2026-10-03"
   time: "20:00"
   timeLabel: "8:00 PM"
-  venue: "560 English St"
   city: "Bristol, TN"
   kind: show
   url: "/events/"
@@ -40,25 +38,22 @@
   date: "2026-10-23"
   time: "20:00"
   timeLabel: "8:00 PM"
-  venue: "560 English St"
   city: "Bristol, TN"
   kind: show
-  url: "/about/"
-  summary: "The club’s send-off. Comics told jokes, shared stories, and said goodbye to the English Street room. Ticket sales have ended."
+  url: "/blue-ridge-comedy-club/"
+  summary: "The club’s send-off. Comics told jokes, shared stories, and said goodbye. Ticket sales have ended."
 
 - title: "Farewell Show"
   date: "2026-10-24"
   time: "20:00"
   timeLabel: "8:00 PM"
-  venue: "560 English St"
   city: "Bristol, TN"
   kind: show
-  url: "/about/"
-  summary: "Second night of the club’s send-off at 560 English Street. Ticket sales have ended."
+  url: "/blue-ridge-comedy-club/"
+  summary: "Second night of the club’s send-off. Ticket sales have ended."
 
 - title: "Stand-Up Comedy 101"
   date: "2027-01-06"
-  venue: ""
   city: "Bristol, TN"
   kind: class
   url: "/classes/"
