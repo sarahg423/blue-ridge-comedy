@@ -210,24 +210,19 @@ main {
   gap: 1.15rem;
 }
 
-.home-logo {
-  width: min(10.5rem, 52vw);
+.home-mountains {
+  width: min(26rem, 88vw);
   height: auto;
 }
 
 .home h1 {
-  margin: 0;
-  max-width: none;
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-}
-
-.home-hero p {
-  margin: 0;
-  max-width: 26rem;
-  color: var(--muted);
-  font-size: 1.05rem;
+  margin: 0.35rem 0 0;
+  max-width: 34rem;
+  font-size: clamp(1.15rem, 2.3vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: #ddd8ce;
 }
 
 .home-choices {
