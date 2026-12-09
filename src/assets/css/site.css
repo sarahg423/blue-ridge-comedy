@@ -589,23 +589,6 @@ h2 {
   color: var(--muted);
 }
 
-.todo {
-  border: 1px solid rgba(230, 211, 154, 0.45);
-  background: transparent;
-  color: #e4dfd4;
-  border-radius: 14px;
-  padding: 0.85rem 1rem;
-  margin: 1.25rem 0;
-  max-width: 40rem;
-}
-
-.todo strong {
-  color: #e6d39a;
-  font-family: var(--mono);
-  letter-spacing: 0.06em;
-  font-size: 0.8rem;
-}
-
 .facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

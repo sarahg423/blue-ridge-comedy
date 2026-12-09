@@ -40,4 +40,4 @@ npm start
 - `/about/` About and contact
 - `/book-shawn-carter/` Book Shawn Carter
 
-Copy is taken from the live StandUpTix site and from shawncartercomedy.com. Yellow TODO notes mark facts that were not published (class meeting place, the Square payment link, the next Sudden Jest date, and whether the old phone and inbox are still active). The festival page is a coming-soon notice.
+Copy is taken from the live StandUpTix site and from shawncartercomedy.com. The festival page is a coming-soon notice. Class details are emailed after signup.
