@@ -4,7 +4,10 @@
       <img src="/assets/images/logo-circle-header.png" alt="Blue Ridge Comedy" width="447" height="447">
     </a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
-    <label class="nav-toggle-label" for="nav-toggle"><span></span></label>
+    <label class="nav-toggle-label" for="nav-toggle">
+      <span class="sr-only">Menu</span>
+      <span class="bars" aria-hidden="true"></span>
+    </label>
     <nav id="site-nav" class="site-nav" aria-label="Primary">
       <ul>
         <li><a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Home</a></li>

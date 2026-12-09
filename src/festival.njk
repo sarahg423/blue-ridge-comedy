@@ -15,7 +15,7 @@ ogImage: /assets/images/festival-2025.jpg
 
 <section class="section">
   <div class="wrap">
-    <img class="banner" src="/assets/images/festival-2025.jpg" width="1600" height="610" alt="Blue Ridge Comedy Festival 2025 banner, Bristol, Tennessee, with mountains and a sasquatch.">
+    <img class="banner" src="/assets/images/festival-2025.jpg" width="1600" height="610" alt="Blue Ridge Comedy Festival 2025, Bristol, Tennessee.">
     <div class="todo">
       <p><strong>TODO</strong> — next festival dates are not on the live site. The menu link for 2026 submissions (<code>/submissions/blue-ridge-comedy-festival-2026</code>) returns a 404. This page keeps the December 11–14, 2025 edition, which is the latest one published.</p>
     </div>
@@ -33,7 +33,7 @@ ogImage: /assets/images/festival-2025.jpg
         </tr>
         <tr>
           <th scope="row">Saturday</th>
-          <td>7:30 PM English Street room · 10:00 PM karaoke there</td>
+          <td>7:30 PM English Street room · 10:00 PM karaoke at that room</td>
         </tr>
         <tr>
           <th scope="row">Sunday</th>
@@ -44,15 +44,20 @@ ogImage: /assets/images/festival-2025.jpg
     <p class="note">Dates were December 11–14, 2025. Sponsors named on the festival overview: Renasant Bank, The Bristol Hotel, HollerHouse NeoAppalachian Art + Craft, and Axe &amp; Ale House.</p>
 
     <h2>2025 lineup</h2>
-    <p class="section-intro">Alan Moreau, Ben Stewart, Cale Moore, Charlie Waring, Dan Bublitz Jr, Darrick Ervin II, Heather Joyce, Joey Nickel, Jordan Centry, Katherine Rogue, Lisa Rimmert, Madison Bergstedt, Matt McArthur, Mudit Verma, Monty Giles, Noell Appling, Nora Jeffries, Paul Snyder, Pete Smack, Raj Suresh, Ryan Gordon, Shawna Blake, Stephanie Goldklang, and Mack.</p>
     <div class="lineup">
       {% for comic in lineup %}
       <article class="comic">
         <h3>{{ comic.name }}</h3>
         {% if comic.from %}<p class="from">{{ comic.from }}</p>{% endif %}
-        {{ comic.bio | paragraphs | safe }}
+        {% if comic.bio %}
+        <details>
+          <summary>Bio</summary>
+          {{ comic.bio | paragraphs | safe }}
+        </details>
+        {% endif %}
       </article>
       {% endfor %}
     </div>
+    <p><a class="btn btn-ghost" href="/about/#contact">Ask about the next festival</a></p>
   </div>
 </section>
