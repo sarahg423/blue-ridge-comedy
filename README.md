@@ -15,7 +15,7 @@ The club is closed. Blue Ridge Comedy still produces comedy shows in a space the
 
 `netlify.toml` is the source of truth for the build and for 301 redirects from the old StandUpTix URLs. In the Netlify UI, set the primary domain to `blueridgecomedy.com` (www redirects to the apex).
 
-After the site is linked, turn on **Forms → Enable form detection** and redeploy. The contact form (`contact`) and the footer list (`newsletter`) are plain HTML forms with `data-netlify="true"`. Stand-up class payment is `squareClassLink` in `src/_data/site.js`. Leave it empty until the Square URL exists; the signup button then opens the contact form. Booking Shawn goes to [shawncartercomedy.com/contact](https://shawncartercomedy.com/contact/).
+After the site is linked, turn on **Forms → Enable form detection** and redeploy. The contact form (`contact`), the booking form (`booking`), and the footer list (`newsletter`) are plain HTML forms with `data-netlify="true"`. The contact and booking forms also set `data-netlify-recaptcha="true"`. Stand-up class payment is `squareClassLink` in `src/_data/site.js`. Leave it empty until the Square URL exists; the signup button then opens the contact form. Booking Shawn is the form on `/book-shawn-carter/`.
 
 ## Edit upcoming events
 

@@ -736,6 +736,7 @@ textarea {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 0.65rem 0.75rem;
+  color-scheme: dark;
 }
 
 textarea {
@@ -823,6 +824,64 @@ textarea:focus {
   color: var(--muted);
 }
 
+.booking-wrap {
+  max-width: 44rem;
+}
+
+.optional {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.albums {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.album {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.album img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.album h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.album p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.album .button-row {
+  margin: 0;
+}
+
+.album-more {
+  margin: 1rem 0 0;
+}
+
 @media (max-width: 640px) {
   .home {
     gap: 2.5rem;
@@ -875,7 +934,9 @@ textarea:focus {
   .facts,
   .split,
   .footer-grid,
-  .event {
+  .event,
+  .albums,
+  .form-row {
     grid-template-columns: 1fr;
   }
 

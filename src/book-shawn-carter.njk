@@ -10,9 +10,47 @@ ogImage: /assets/images/shawn-carter.jpg
     <p class="kicker">A Boston comedian in East Tennessee</p>
     <h1>Book Shawn Carter</h1>
     <p class="lede">Stand-up for a club, theater, festival, corporate event, or private party. Hosting and MC work too.</p>
-    <div class="button-row">
-      <a class="btn btn-primary" href="{{ site.shawnBookingUrl }}">Book Shawn at shawncartercomedy.com</a>
-    </div>
+  </div>
+</section>
+
+<section class="section" id="booking">
+  <div class="wrap booking-wrap">
+    <h2>Request a booking</h2>
+    <form name="booking" method="POST" action="/thanks/" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="booking">
+      <input type="hidden" name="subject" value="Shawn Carter booking request">
+      <p class="hp"><label>Don’t fill this out: <input name="bot-field"></label></p>
+      <div class="form-row">
+        <label>Name
+          <input type="text" name="name" required autocomplete="name">
+        </label>
+        <label>Email
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+      </div>
+      <div class="form-row">
+        <label><span>Phone <span class="optional">(optional)</span></span>
+          <input type="tel" name="phone" autocomplete="tel">
+        </label>
+        <label>Event date
+          <input type="date" name="event-date">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Event type / location
+          <input type="text" name="event" autocomplete="off">
+        </label>
+        <label>Approximate audience size
+          <input type="text" name="audience" inputmode="numeric" autocomplete="off">
+        </label>
+      </div>
+      <label>Message
+        <textarea name="message"></textarea>
+      </label>
+      <div data-netlify-recaptcha="true"></div>
+      <button class="btn btn-primary" type="submit">Send booking request</button>
+    </form>
+    <p class="note">Want to know more about Shawn? Visit <a href="https://shawncartercomedy.com" target="_blank" rel="noopener">shawncartercomedy.com</a>.</p>
   </div>
 </section>
 
@@ -27,13 +65,37 @@ ogImage: /assets/images/shawn-carter.jpg
       <ul>
         <li>Headlining — full sets for clubs, theaters, and private events</li>
         <li>Hosting and MC — corporate events, fundraisers, shows, and festivals</li>
-        <li><a href="https://shawncartercomedy.com/sudden-jest/">Sudden Jest</a> — the comedy game show, themed to the event</li>
+        <li><a href="https://shawncartercomedy.com/sudden-jest/" target="_blank" rel="noopener">Sudden Jest</a> — the comedy game show, themed to the event</li>
       </ul>
-      <p>Albums and video are on <a href="https://shawncartercomedy.com/albums">his albums page</a>. Press kit: <a href="https://shawncartercomedy.com/epk">EPK</a>. Apple Music: <a href="https://music.apple.com/us/artist/shawn-carter/1779355812">Shawn Carter</a>.</p>
+      <p>Press kit: <a href="https://shawncartercomedy.com/epk" target="_blank" rel="noopener">EPK</a>.</p>
     </div>
     <div>
       <img class="portrait" src="/assets/images/shawn-portrait-800.webp" srcset="/assets/images/shawn-portrait-480.webp 480w, /assets/images/shawn-portrait-800.webp 800w" sizes="(max-width: 860px) 100vw, 22rem" width="683" height="1024" alt="Shawn Carter, smiling, in a gray cap and gray T-shirt." loading="lazy" decoding="async">
     </div>
+  </div>
+</section>
+
+<section class="section" id="albums">
+  <div class="wrap">
+    <h2>Albums</h2>
+    <div class="albums">
+      <article class="album">
+        <img src="/assets/images/boston-to-bristol.webp" width="600" height="600" alt="Boston to Bristol album cover" loading="lazy" decoding="async">
+        <h3><em>Boston to Bristol</em></h3>
+        <p>2023. Released via Blonde Medicine. Recorded at The Rockwell in Somerville, MA. #1 on iTunes Comedy.</p>
+        <a class="btn btn-primary" href="https://music.apple.com/us/album/boston-to-bristol/1715048281" target="_blank" rel="noopener">Listen on Apple Music</a>
+      </article>
+      <article class="album">
+        <img src="/assets/images/100-problems-vol-1.webp" width="600" height="600" alt="100 Problems, Vol. 1 album cover" loading="lazy" decoding="async">
+        <h3><em>100 Problems, Vol. 1</em></h3>
+        <p>2018 debut. #1 on iTunes Comedy. #7 on the Billboard Comedy Albums chart.</p>
+        <div class="button-row">
+          <a class="btn btn-ghost" href="https://www.billboard.com/charts/comedy-albums/2018-10-27/" target="_blank" rel="noopener">Billboard chart</a>
+          <a class="btn btn-primary" href="https://open.spotify.com/album/0c8tuipqK66U95uSBBv0CM" target="_blank" rel="noopener">Listen on Spotify</a>
+        </div>
+      </article>
+    </div>
+    <p class="note album-more"><a href="https://music.apple.com/us/artist/shawn-carter/1779355812" target="_blank" rel="noopener">All albums on Apple Music</a></p>
   </div>
 </section>
 
