@@ -26,7 +26,11 @@ ogImage: /assets/images/classes-banner.jpg
     </div>
     <div class="prose">
       <div class="button-row">
-        <a class="btn btn-primary" href="{{ site.squareClassLink if site.squareClassLink else '/about/#contact' }}">Sign up &amp; pay</a>
+        {% if site.squareClassLink %}
+        <a class="btn btn-primary" href="{{ site.squareClassLink }}" target="_blank" rel="noopener">Sign up &amp; pay</a>
+        {% else %}
+        <a class="btn btn-primary" href="/about/#contact">Sign up &amp; pay</a>
+        {% endif %}
       </div>
       {% if not site.squareClassLink %}
       <p class="todo"><strong>TODO</strong> — set <code>squareClassLink</code> in <code>src/_data/site.js</code> to the Square payment link. Until then, Sign up &amp; pay opens the contact form.</p>

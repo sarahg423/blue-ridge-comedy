@@ -4,9 +4,8 @@ module.exports = {
   email: "info@blueridgecomedy.com",
   shawnUrl: "https://shawncartercomedy.com",
   shawnBookingUrl: "https://shawncartercomedy.com/contact/",
-  // TODO: paste the Square checkout URL for Stand-Up Comedy 101.
-  // Leave this empty until the link exists. The signup button then opens /about/#contact.
-  squareClassLink: "",
+  // Stand-Up Comedy 101 checkout. Leave empty to send Sign up & pay to /about/#contact.
+  squareClassLink: "https://square.link/u/VrbL7Mc1",
   description:
     "Blue Ridge Comedy in Bristol, Tennessee. Stand-up classes, the Blue Ridge Comedy Festival, Sudden Jest, and comedy events in the area. The club has closed.",
   social: [
