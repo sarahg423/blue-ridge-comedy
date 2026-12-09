@@ -1,3 +1,5 @@
+const fs = require("fs");
+const path = require("path");
 const yaml = require("js-yaml");
 
 function asYmd(value) {
@@ -28,8 +30,87 @@ function upcomingEvents(events) {
     .sort((a, b) => asYmd(a.date).localeCompare(asYmd(b.date)));
 }
 
+function unquote(value) {
+  const trimmed = value.trim();
+  if (trimmed.startsWith('"') && trimmed.endsWith('"')) return trimmed.slice(1, -1);
+  if (trimmed === "true") return true;
+  if (trimmed === "false") return false;
+  if (/^\d+$/.test(trimmed)) return Number(trimmed);
+  return trimmed;
+}
+
+// Drag-and-drop deploys upload _site only, so they never see the repo-root
+// netlify.toml. Write the same redirects and headers into the publish folder.
+function readNetlifyRouting(toml) {
+  const redirects = [];
+  const headers = [];
+  let section = null;
+  let current = null;
+
+  for (const rawLine of toml.split("\n")) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    if (line === "[[redirects]]") {
+      section = "redirect";
+      current = {};
+      redirects.push(current);
+      continue;
+    }
+    if (line === "[[headers]]") {
+      section = "header";
+      current = { values: {} };
+      headers.push(current);
+      continue;
+    }
+    if (line === "[headers.values]") {
+      section = "header-values";
+      continue;
+    }
+    if (line.startsWith("[")) {
+      section = null;
+      current = null;
+      continue;
+    }
+    const match = line.match(/^([\w-]+)\s*=\s*(.+)$/);
+    if (!match || !current) continue;
+    const value = unquote(match[2]);
+    if (section === "redirect") current[match[1]] = value;
+    else if (section === "header" && match[1] === "for") current.for = value;
+    else if (section === "header-values") current.values[match[1]] = value;
+  }
+
+  return { redirects, headers };
+}
+
+function routingFiles(toml) {
+  const { redirects, headers } = readNetlifyRouting(toml);
+  const redirectLines = redirects.map((rule) => {
+    const status = `${rule.status || 301}${rule.force ? "!" : ""}`;
+    return `${rule.from}  ${rule.to}  ${status}`;
+  });
+  const headerLines = [];
+  headers.forEach((block) => {
+    headerLines.push(block.for);
+    Object.entries(block.values).forEach(([key, value]) => {
+      headerLines.push(`  ${key}: ${value}`);
+    });
+    headerLines.push("");
+  });
+  return {
+    redirects: `${redirectLines.join("\n")}\n`,
+    headers: `${headerLines.join("\n")}`,
+  };
+}
+
 module.exports = function (eleventyConfig) {
   eleventyConfig.addDataExtension("yaml,yml", (contents) => yaml.load(contents));
+
+  eleventyConfig.on("eleventy.after", ({ dir }) => {
+    const tomlPath = path.join(__dirname, "netlify.toml");
+    const files = routingFiles(fs.readFileSync(tomlPath, "utf8"));
+    fs.writeFileSync(path.join(dir.output, "_redirects"), files.redirects);
+    fs.writeFileSync(path.join(dir.output, "_headers"), files.headers);
+  });
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
 
