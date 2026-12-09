@@ -1,0 +1,22 @@
+{% set upcoming = events | upcoming %}
+{% if upcoming.length %}
+<ul class="event-list">
+  {% for event in upcoming %}
+  <li class="event">
+    <div class="when">
+      <time datetime="{{ event.date | ymd }}">{{ event.date | prettyDate }}</time>
+      {% if event.timeLabel %}<div>{{ event.timeLabel }}</div>{% endif %}
+    </div>
+    <div>
+      <p class="tag">{{ "Class" if event.kind == "class" else "Show" }}</p>
+      <h3><a href="{{ event.url }}">{{ event.title }}</a></h3>
+      {% if event.venue %}<p>{{ event.venue }}{% if event.city %} · {{ event.city }}{% endif %}</p>{% elif event.city %}<p>{{ event.city }}</p>{% endif %}
+      <p>{{ event.summary }}</p>
+      {% if event.price %}<p>${{ event.price }}</p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>New shows are being booked. Check back soon or <a href="/about/#contact">get in touch</a>.</p>
+{% endif %}

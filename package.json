@@ -1,0 +1,15 @@
+{
+  "name": "blue-ridge-comedy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blue Ridge Comedy — static site for blueridgecomedy.com",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "clean": "rm -rf _site"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.0",
+    "js-yaml": "^4.1.0"
+  }
+}

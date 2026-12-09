@@ -1,0 +1,51 @@
+---
+layout: base.njk
+title: "About Blue Ridge Comedy | Bristol, TN"
+description: "Blue Ridge Comedy was started by Shawn Carter in Bristol, Tennessee. The club closed after farewell shows on October 23 and 24, 2026."
+permalink: /about/
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Bristol, Tennessee</p>
+    <h1>About us</h1>
+    <p class="lede">Blue Ridge Comedy is the passion project of Shawn Carter, a professional comedian and producer from Boston, Massachusetts.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <p>Shawn landed in Bristol, his wife’s hometown, at the beginning of the pandemic and started looking for a room in the Tri-Cities. He found one in downtown Bristol.</p>
+    <p>He had been a regular in the Boston comedy scene for over 10 years, performing and producing. He ran one of the most popular open mics in the Boston area and hosted Pourhouse Comedy (RIP Pourhouse) and Pick a Side Stupid (RIP Maggy’s Lounge). He released an album that debuted at #1 on iTunes in the comedy category and landed in the Billboard top 10 for comedy albums.</p>
+    <p>What is still going: producing comedy shows in a room you already have, <a href="/classes/">stand-up classes</a>, <a href="/sudden-jest/">Sudden Jest</a>, and <a href="/events/">upcoming events</a>. The <a href="/festival/">festival</a> will return. Details coming soon. Shawn’s stand-up is booked at <a href="/book-shawn-carter/">Book Shawn Carter</a>.</p>
+
+    <h2 id="contact">Contact</h2>
+    <img class="banner about-photo" src="/assets/images/private-crowd-960.webp" srcset="/assets/images/private-crowd-640.webp 640w, /assets/images/private-crowd-960.webp 960w, /assets/images/private-crowd-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 40rem" alt="Guests seated at a private event Blue Ridge Comedy helped produce." width="960" height="578" loading="lazy" decoding="async">
+    <p>For a private show, classes, the festival, or Sudden Jest, use the form or {% include "partials/show-email.njk" %}.</p>
+    <form name="contact" method="POST" action="/thanks/" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact">
+      <input type="hidden" name="subject" value="Blue Ridge Comedy contact">
+      <p class="hp"><label>Don’t fill this out: <input name="bot-field"></label></p>
+      <label>Name
+        <input type="text" name="name" required autocomplete="name">
+      </label>
+      <label>Email
+        <input type="email" name="email" required autocomplete="email">
+      </label>
+      <label>About
+        <select name="topic">
+          <option>Private show or booking</option>
+          <option>Classes</option>
+          <option>Festival</option>
+          <option>Sudden Jest</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Message
+        <textarea name="message" required></textarea>
+      </label>
+      <div data-netlify-recaptcha="true"></div>
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+    <p class="note">Stand-up class signup is the Sign up &amp; pay button on the <a href="/classes/">classes page</a>. To book Shawn, use the form on <a href="/book-shawn-carter/#booking">Book Shawn Carter</a>.</p>
+  </div>
+</section>

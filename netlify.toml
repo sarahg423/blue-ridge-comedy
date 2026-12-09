@@ -1,0 +1,172 @@
+# Blue Ridge Comedy — static Eleventy site.
+# Netlify: Site configuration > Build & deploy > Continuous deployment.
+# Build command and publish directory below override the UI when this file is present.
+
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Apex is the canonical host. Set the primary domain to blueridgecomedy.com in the Netlify UI.
+[[redirects]]
+  from = "https://www.blueridgecomedy.com/*"
+  to = "https://blueridgecomedy.com/:splat"
+  status = 301
+  force = true
+
+# StandUpTix paths -> this site
+[[redirects]]
+  from = "/pages/comedy-classes"
+  to = "/classes/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/comedy-classes/"
+  to = "/classes/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/improv-classes"
+  to = "/classes/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/improv-classes/"
+  to = "/classes/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/festival"
+  to = "/festival/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/festival/"
+  to = "/festival/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/festival-overview"
+  to = "/festival/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/festival-overview/"
+  to = "/festival/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/blue-ridges-funniest-competition-2026"
+  to = "/festival/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/blue-ridges-funniest-competition-2026/"
+  to = "/festival/"
+  status = 301
+
+[[redirects]]
+  from = "/submissions/blue-ridge-comedy-festival-2026"
+  to = "/festival/"
+  status = 301
+
+[[redirects]]
+  from = "/submissions/blue-ridge-comedy-festival-2026/"
+  to = "/festival/"
+  status = 301
+
+[[redirects]]
+  from = "/calendar"
+  to = "/events/"
+  status = 301
+
+[[redirects]]
+  from = "/calendar/*"
+  to = "/events/"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/about/#contact"
+  status = 301
+
+[[redirects]]
+  from = "/contact/"
+  to = "/about/#contact"
+  status = 301
+
+[[redirects]]
+  from = "/pages/private-events-services"
+  to = "/sudden-jest/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/private-events-services/"
+  to = "/sudden-jest/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/podcast-blog"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/podcast-blog/"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/membership"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/pages/membership/"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/gift-certificates"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/gift-certificates/"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/comedians"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/comedians/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/shows/*"
+  to = "/events/"
+  status = 301
+
+# Old per-show ticket URLs. Does not match /events/ itself.
+[[redirects]]
+  from = "/events/*"
+  to = "/events/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

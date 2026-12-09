@@ -1,0 +1,60 @@
+# Upcoming and past comedy events.
+#
+# Edit this file, commit, and push. Netlify rebuilds the site.
+# An event is hidden when its date is before today in America/New_York
+# at the moment of that build. A date does not drop off at midnight by
+# itself — the next deploy hides it.
+#
+# Dates must stay quoted (YYYY-MM-DD) so they are not shifted by a day.
+# Leave time, venue, or price off when you do not know them.
+# kind: "show" or "class"
+# url: a path on this site ("/classes/") or a full https link
+# price: number of US dollars, only when a price is real
+# Class payment is squareClassLink in src/_data/site.js, not this file.
+#
+# The live Blue Ridge calendar (checked December 9, 2026) listed no shows
+# from November 2026 through July 2027. Add area shows here as they are booked.
+
+- title: "Sudden Jest: A Comedy Game Show"
+  date: "2026-10-02"
+  time: "20:00"
+  timeLabel: "8:00 PM"
+  city: "Bristol, TN"
+  kind: show
+  url: "/sudden-jest/"
+  summary: "Trivia, stand-up, a spelling bee, debates, and a surprise audience interview. Ticket sales for this date have ended."
+
+- title: "Standup Comedy"
+  date: "2026-10-03"
+  time: "20:00"
+  timeLabel: "8:00 PM"
+  city: "Bristol, TN"
+  kind: show
+  url: "/events/"
+  summary: "Stand-up with Andy Frampton, Shawn Carter, Meredith Kerr, Nick Miller, Kaleb Arnold, and more. Ticket sales for this date have ended."
+
+- title: "Farewell Show"
+  date: "2026-10-23"
+  time: "20:00"
+  timeLabel: "8:00 PM"
+  city: "Bristol, TN"
+  kind: show
+  url: "/blue-ridge-comedy-club/"
+  summary: "The club’s send-off. Comics told jokes, shared stories, and said goodbye. Ticket sales have ended."
+
+- title: "Farewell Show"
+  date: "2026-10-24"
+  time: "20:00"
+  timeLabel: "8:00 PM"
+  city: "Bristol, TN"
+  kind: show
+  url: "/blue-ridge-comedy-club/"
+  summary: "Second night of the club’s send-off. Ticket sales have ended."
+
+- title: "Stand-Up Comedy 101"
+  date: "2027-01-06"
+  city: "Bristol, TN"
+  kind: class
+  url: "/classes/"
+  price: 150
+  summary: "Six-week stand-up class taught by Shawn Carter. Limited-time price of $150. Students are invited to perform in a graduation show. Your spot is reserved when payment goes through."

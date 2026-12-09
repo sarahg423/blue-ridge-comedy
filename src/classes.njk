@@ -1,0 +1,74 @@
+---
+layout: base.njk
+title: "Comedy Classes in Bristol, TN | Blue Ridge Comedy"
+description: "Stand-Up Comedy 101 with Shawn Carter starts January 6, 2027. Six weeks, $150 limited-time price, and a graduation show."
+permalink: /classes/
+ogImage: /assets/images/classes-banner.jpg
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Bristol, Tennessee</p>
+    <h1>Comedy classes</h1>
+    <p class="lede">Think you’re pretty funny? Stand-up classes with Blue Ridge Comedy are a six-week way to learn joke structure, try writing exercises, and get on stage.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <img class="banner" src="/assets/images/classes-banner-1140.webp" srcset="/assets/images/classes-banner-800.webp 800w, /assets/images/classes-banner-1140.webp 1140w" sizes="(max-width: 860px) 100vw, 40rem" width="1140" height="400" alt="Shawn Carter on stage beside the words Comedy Classes, taught by comedian Shawn Carter.">
+    <div class="facts">
+      <div class="fact"><span>Course</span><strong>Stand-Up Comedy 101</strong></div>
+      <div class="fact"><span>Starts</span><strong>January 6, 2027</strong></div>
+      <div class="fact"><span>Length</span><strong>6 weeks</strong></div>
+      <div class="fact"><span>Teacher</span><strong>Shawn Carter</strong></div>
+      <div class="fact"><span>Price</span><strong>$150 limited time</strong></div>
+      <div class="fact"><span>Show</span><strong>Graduation set</strong></div>
+    </div>
+    <div class="prose">
+      <div class="button-row">
+        {% if site.squareClassLink %}
+        <a class="btn btn-primary" href="{{ site.squareClassLink }}" target="_blank" rel="noopener">Sign up &amp; pay</a>
+        {% else %}
+        <a class="btn btn-primary" href="/about/#contact">Sign up &amp; pay</a>
+        {% endif %}
+      </div>
+      <p>Your spot is reserved when payment goes through. We'll email you class details.</p>
+      <p>Class size is limited. The limited-time price is $150. Every student is invited to a graduation show.</p>
+      <p>Shawn Carter has performed since 2006, starting at The Comedy Studio in Cambridge, Massachusetts, then at clubs, universities, and festivals. In 2023 his album “Boston to Bristol” debuted at #1 on Apple Music’s comedy chart. In Boston he opened for Deon Cole, Orny Adams, and Josh Gondelman.</p>
+      <p>He teaches joke structure and writing exercises, and how to avoid mistakes new comedians make.</p>
+    </div>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Stand-Up Comedy 101",
+      "description": "Six-week stand-up comedy class taught by Shawn Carter. Students are invited to perform in a graduation show.",
+      "provider": {
+        "@type": "Organization",
+        "name": "Blue Ridge Comedy",
+        "url": "https://blueridgecomedy.com"
+      },
+      "instructor": {
+        "@type": "Person",
+        "name": "Shawn Carter",
+        "url": "https://shawncartercomedy.com"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "150",
+        "priceCurrency": "USD",
+        "url": "{{ site.squareClassLink if site.squareClassLink else 'https://blueridgecomedy.com/about/#contact' }}",
+        "availability": "https://schema.org/InStock",
+        "description": "Limited-time price"
+      },
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "name": "Stand-Up Comedy 101 starting January 6, 2027",
+        "startDate": "2027-01-06",
+        "courseWorkload": "P6W"
+      }
+    }
+    </script>
+  </div>
+</section>

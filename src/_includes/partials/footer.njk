@@ -1,0 +1,42 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a href="/"><img class="footer-logo" src="/assets/images/logo-square.png" alt="Blue Ridge Comedy" width="447" height="447"></a>
+      <p class="footer-label">Blue Ridge Comedy</p>
+      <p class="fine">Classes and shows around the region. <a href="/blue-ridge-comedy-club/">The club has closed.</a></p>
+      <p class="fine">{% include "partials/show-email.njk" %}</p>
+    </div>
+    <div>
+      <p class="footer-label">On this site</p>
+      <ul>
+        <li><a href="/classes/">Comedy classes</a></li>
+        <li><a href="/festival/">Comedy festival</a></li>
+        <li><a href="/sudden-jest/">Sudden Jest</a></li>
+        <li><a href="/events/">Upcoming events</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/about/#contact">Contact</a></li>
+        <li><a href="/book-shawn-carter/">Book Shawn Carter</a></li>
+        <li><a href="/blue-ridge-comedy-club/">Blue Ridge Comedy Club</a></li>
+        <li><a href="{{ site.shawnUrl }}">shawncartercomedy.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-label">Updates</p>
+      <p class="fine">Email for class news, the festival, and Sudden Jest dates.</p>
+      <form name="newsletter" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="newsletter">
+        <p class="hp"><label>Don’t fill this out: <input name="bot-field"></label></p>
+        <label>Email
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+        <button class="btn btn-sky" type="submit">Subscribe</button>
+      </form>
+      <ul>
+        {% for item in site.social %}
+        <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">© 2026 Blue Ridge Comedy. All rights reserved.</div>
+</footer>

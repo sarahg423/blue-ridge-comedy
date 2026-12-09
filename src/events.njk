@@ -1,0 +1,32 @@
+---
+layout: base.njk
+title: "Upcoming Comedy Events | Blue Ridge Comedy"
+description: "Upcoming comedy shows and classes around Bristol, Tennessee."
+permalink: /events/
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Bristol and the surrounding area</p>
+    <h1>Upcoming events</h1>
+    <p class="lede">Upcoming shows and classes.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <h2>Shows around the region</h2>
+    <p>The club has closed. Blue Ridge Comedy still books comics and produces the show in a space you already have: a rented event space, a company office, or a theater at your college. They find the lineup, and they can bring sound equipment or use a system that is already set up.</p>
+    <p>That booking covers a night out with friends and parties — employee appreciation, birthday, bachelor, anniversary, graduation, or retirement — and corporate live shows.</p>
+    <p><a class="btn btn-primary" href="/about/#contact">Book a private show</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {% set upcoming = events | upcoming %}
+    {% if upcoming.length %}
+    <script type="application/ld+json">{{ events | eventsJsonLd(site.url) | safe }}</script>
+    {% endif %}
+    {% include "partials/events.njk" %}
+  </div>
+</section>
