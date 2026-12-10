@@ -1,24 +1,23 @@
 <header class="site-header">
-  <div class="wrap header-inner">
+  <div class="wrap head">
     <a class="brand" href="/">
-      <img src="/assets/images/logo-circle-header.png" alt="Blue Ridge Comedy" width="447" height="447">
+      <img src="/assets/images/logo-circle.png" alt="" width="447" height="447">
+      <span>Blue Ridge<br>Comedy</span>
     </a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle">
-    <label class="nav-toggle-label" for="nav-toggle">
-      <span class="sr-only">Menu</span>
-      <span class="bars" aria-hidden="true"></span>
-    </label>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Primary">
       <ul>
-        <li><a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Home</a></li>
         <li><a href="/classes/" {% if page.url == "/classes/" %}aria-current="page"{% endif %}>Classes</a></li>
-        <li><a href="/festival/" {% if page.url == "/festival/" %}aria-current="page"{% endif %}>Festival</a></li>
         <li><a href="/sudden-jest/" {% if page.url == "/sudden-jest/" %}aria-current="page"{% endif %}>Sudden Jest</a></li>
         <li><a href="/events/" {% if page.url == "/events/" %}aria-current="page"{% endif %}>Events</a></li>
+        <li><a href="/festival/" {% if page.url == "/festival/" %}aria-current="page"{% endif %}>Festival</a></li>
         <li><a href="/about/" {% if page.url == "/about/" %}aria-current="page"{% endif %}>About</a></li>
-        <li><a href="/book-shawn-carter/" {% if page.url == "/book-shawn-carter/" %}aria-current="page"{% endif %}>Book Shawn</a></li>
         <li><a href="/blue-ridge-comedy-club/" {% if page.url == "/blue-ridge-comedy-club/" %}aria-current="page"{% endif %}>Blue Ridge Comedy Club</a></li>
+        <li><a class="cta" href="/book-shawn-carter/" {% if page.url == "/book-shawn-carter/" %}aria-current="page"{% endif %}>Book Shawn</a></li>
       </ul>
     </nav>
+  </div>
+  <div class="wrap ridge-wrap">
+    <img class="ridge" src="/assets/images/mountains-ink.svg" alt="" width="720" height="172">
   </div>
 </header>

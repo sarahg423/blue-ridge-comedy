@@ -6,7 +6,7 @@
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-  <meta name="theme-color" content="#08082b">
+  <meta name="theme-color" content="#F1EDE2">
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:title" content="{{ title }}">
   <meta property="og:description" content="{{ description }}">
@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700&family=Patrick+Hand&family=Caveat+Brush&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
   <script type="application/ld+json">
   {
@@ -48,6 +48,10 @@
   </script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="t1" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+    <filter id="rough2"><feTurbulence id="t2" type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+  </svg>
   <a class="skip" href="#content">Skip to content</a>
   {% include "partials/header.njk" %}
   <main id="content">
@@ -68,6 +72,46 @@
           button.replaceWith(link);
         });
       });
+    })();
+    (function () {
+      var menu = document.querySelector(".menu");
+      var nav = document.getElementById("site-nav");
+      if (!menu || !nav) return;
+      menu.addEventListener("click", function () {
+        var open = menu.getAttribute("aria-expanded") === "true";
+        menu.setAttribute("aria-expanded", open ? "false" : "true");
+        nav.classList.toggle("is-open", !open);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var seed = 7;
+      function rnd() {
+        seed = (seed * 9301 + 49297) % 233280;
+        return seed / 233280;
+      }
+      document.querySelectorAll("[data-torn]").forEach(function (el) {
+        var pts = [];
+        var n = 26;
+        var i;
+        function j(m) { return (rnd() * m).toFixed(1) + "px"; }
+        for (i = 0; i <= n; i++) pts.push((i / n * 100).toFixed(1) + "% " + j(7));
+        for (i = 0; i <= 8; i++) pts.push("calc(100% - " + j(6) + ") " + (i / 8 * 100).toFixed(1) + "%");
+        for (i = n; i >= 0; i--) pts.push((i / n * 100).toFixed(1) + "% calc(100% - " + j(7) + ")");
+        for (i = 8; i >= 0; i--) pts.push(j(6) + " " + (i / 8 * 100).toFixed(1) + "%");
+        el.style.clipPath = "polygon(" + pts.join(",") + ")";
+      });
+      var turbulenceA = document.getElementById("t1");
+      var turbulenceB = document.getElementById("t2");
+      if (turbulenceA && turbulenceB && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var frame = 0;
+        setInterval(function () {
+          frame = (frame + 1) % 6;
+          turbulenceA.setAttribute("seed", 3 + frame);
+          turbulenceB.setAttribute("seed", 8 + frame);
+        }, 230);
+      }
     })();
   </script>
 </body>

@@ -1,71 +1,40 @@
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <a href="/"><img class="footer-logo" src="/assets/images/logo-square.png" alt="Blue Ridge Comedy" width="447" height="447"></a>
-      <p class="footer-label">Blue Ridge Comedy</p>
-      <p class="fine">Classes and shows around the region. <a href="/blue-ridge-comedy-club/">The club has closed.</a></p>
-      <p class="fine">{% include "partials/show-email.njk" %}</p>
-    </div>
-    <div>
-      <p class="footer-label">On this site</p>
-      <ul>
-        <li><a href="/classes/">Comedy classes</a></li>
-        <li><a href="/festival/">Comedy festival</a></li>
-        <li><a href="/sudden-jest/">Sudden Jest</a></li>
-        <li><a href="/events/">Upcoming events</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/about/#contact">Contact</a></li>
-        <li><a href="/book-shawn-carter/">Book Shawn Carter</a></li>
-        <li><a href="/blue-ridge-comedy-club/">Blue Ridge Comedy Club</a></li>
-        <li><a href="{{ site.shawnUrl }}">shawncartercomedy.com</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="footer-label">Updates</p>
-      <p class="fine">Email for class news, the festival, and Sudden Jest dates.</p>
-      <form id="newsletter" method="post" action="https://app.kit.com/forms/10313772/subscriptions">
-        <label>Email
-          <input type="email" name="email_address" required autocomplete="email">
-        </label>
-        <button class="btn btn-sky" type="submit">Subscribe</button>
-        <p class="form-status" role="status" hidden></p>
-      </form>
-      <script>
-        (function () {
-          var form = document.getElementById("newsletter");
-          if (!form) return;
-          var status = form.querySelector(".form-status");
-          var button = form.querySelector("button[type=submit]");
-          form.addEventListener("submit", function (event) {
-            event.preventDefault();
-            status.hidden = true;
-            status.classList.remove("is-error");
-            button.disabled = true;
-            fetch(form.action, {
-              method: "POST",
-              body: new FormData(form),
-              headers: { Accept: "application/json" }
-            }).then(function (response) {
-              if (!response.ok) throw new Error("signup failed");
-              status.textContent = "Almost there! Check your email to confirm your subscription.";
-              status.hidden = false;
-              form.reset();
-            }).catch(function () {
-              status.textContent = "We couldn’t sign you up just now. Please try again.";
-              status.classList.add("is-error");
-              status.hidden = false;
-            }).then(function () {
-              button.disabled = false;
-            });
-          });
-        })();
-      </script>
-      <ul>
-        {% for item in site.social %}
-        <li><a href="{{ item.url }}">{{ item.label }}</a></li>
-        {% endfor %}
-      </ul>
+  {% if page.url != "/" %}
+  <div class="footer-news">
+    <div class="wrap">
+      <div class="news">
+        <div class="scrap">
+          <div class="tape" style="top:-14px;left:40%;transform:rotate(-3deg)"></div>
+          <div class="paper" data-torn="all">
+            <h2>Get the dates</h2>
+            <p>Email for class news, the festival, and Sudden Jest dates.</p>
+            {% include "partials/newsletter.njk" %}
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="wrap legal">© 2026 Blue Ridge Comedy. All rights reserved.</div>
+  {% endif %}
+  <div class="wrap foot">
+    <div>
+      <p>© 2026 Blue Ridge Comedy. Classes and shows around the region. <a href="/blue-ridge-comedy-club/">The club has closed.</a></p>
+      <p class="fine">{% include "partials/show-email.njk" %}</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/classes/">Classes</a>
+      <a href="/events/">Events</a>
+      <a href="/festival/">Festival</a>
+      <a href="/sudden-jest/">Sudden Jest</a>
+      <a href="/about/">About</a>
+      <a href="/about/#contact">Contact</a>
+      <a href="/book-shawn-carter/">Book Shawn Carter</a>
+      <a href="/blue-ridge-comedy-club/">Blue Ridge Comedy Club</a>
+      <a href="{{ site.shawnUrl }}">shawncartercomedy.com</a>
+    </nav>
+    <p class="social">
+      {% for item in site.social %}
+      <a href="{{ item.url }}">{{ item.label }}</a>{% if not loop.last %} · {% endif %}
+      {% endfor %}
+    </p>
+  </div>
 </footer>
