@@ -476,6 +476,11 @@ h3 {
   color: var(--paper);
 }
 
+.btn-ghost:hover,
+.btn.blue:hover {
+  color: #fff;
+}
+
 .arrow {
   width: 120px;
   height: 70px;
@@ -861,6 +866,26 @@ h2 .under path {
   color: var(--volt);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
+}
+
+.prose a.btn,
+.prose a.btn:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.prose a.btn-ghost,
+.prose a.btn-ghost:hover,
+.prose a.btn.blue,
+.prose a.btn.blue:hover {
+  color: #fff;
+}
+
+.prose a.btn.ink,
+.prose a.btn.ink:hover,
+.prose a.btn-sky,
+.prose a.btn-sky:hover {
+  color: var(--paper);
 }
 
 .prose ul {
