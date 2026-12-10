@@ -23,14 +23,43 @@
     <div>
       <p class="footer-label">Updates</p>
       <p class="fine">Email for class news, the festival, and Sudden Jest dates.</p>
-      <form name="newsletter" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="newsletter">
-        <p class="hp"><label>Don’t fill this out: <input name="bot-field"></label></p>
+      <form id="newsletter" method="post" action="https://app.kit.com/forms/10313772/subscriptions">
         <label>Email
-          <input type="email" name="email" required autocomplete="email">
+          <input type="email" name="email_address" required autocomplete="email">
         </label>
         <button class="btn btn-sky" type="submit">Subscribe</button>
+        <p class="form-status" role="status" hidden></p>
       </form>
+      <script>
+        (function () {
+          var form = document.getElementById("newsletter");
+          if (!form) return;
+          var status = form.querySelector(".form-status");
+          var button = form.querySelector("button[type=submit]");
+          form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            status.hidden = true;
+            status.classList.remove("is-error");
+            button.disabled = true;
+            fetch(form.action, {
+              method: "POST",
+              body: new FormData(form),
+              headers: { Accept: "application/json" }
+            }).then(function (response) {
+              if (!response.ok) throw new Error("signup failed");
+              status.textContent = "Almost there! Check your email to confirm your subscription.";
+              status.hidden = false;
+              form.reset();
+            }).catch(function () {
+              status.textContent = "We couldn’t sign you up just now. Please try again.";
+              status.classList.add("is-error");
+              status.hidden = false;
+            }).then(function () {
+              button.disabled = false;
+            });
+          });
+        })();
+      </script>
       <ul>
         {% for item in site.social %}
         <li><a href="{{ item.url }}">{{ item.label }}</a></li>
