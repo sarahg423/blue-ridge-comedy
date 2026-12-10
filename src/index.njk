@@ -3,51 +3,125 @@ layout: base.njk
 title: "Blue Ridge Comedy"
 description: "Blue Ridge Comedy offers classes and produces, performs in, and hosts shows around the region."
 permalink: /
+ransom: true
 ---
-<section class="home-hero">
-  <img
-    class="home-hero-photo"
-    src="/assets/images/stage-audience-1200.webp"
-    srcset="/assets/images/stage-audience-800.webp 800w, /assets/images/stage-audience-1200.webp 1200w, /assets/images/stage-audience-1600.webp 1600w"
-    sizes="100vw"
-    alt="A comic on the Blue Ridge Comedy stage, with the audience seated in front."
-    width="1600"
-    height="739"
-    fetchpriority="high"
-    decoding="async">
-  <div class="home-hero-copy">
-    <img class="home-mountains" src="/assets/images/mountains.svg" alt="" width="720" height="172">
-    <h1>Blue Ridge Comedy offers classes and produces, performs in, and hosts shows around the region.</h1>
+<div class="wrap">
+<section class="hero">
+  <div>
+    <span class="stamp">Stand-Up Comedy 101 · Bristol, TN</span>
+    <h1>
+      <span class="l1">Think you’re</span>
+      <span class="l2"><span class="ransom" data-ransom="PRETTY FUNNY?"></span></span>
+    </h1>
+    <p class="lede">A six-week way to learn <b>joke structure</b>, try writing exercises, and get on stage. Taught by Shawn Carter.</p>
+    <p class="site-line">Blue Ridge Comedy offers classes and produces, performs in, and hosts shows around the region.</p>
+    <ul class="hero-facts">
+      <li>Starts Jan 6, 2027</li>
+      <li>6 weeks</li>
+      <li><span class="circled">$150 limited time<svg viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true"><path d="M14 30 C 4 6, 120 -2, 186 14 S 200 46, 100 48 S -6 40, 12 14 C 22 2, 70 -2, 110 2"/></svg></span></li>
+      <li>Graduation show</li>
+    </ul>
+    <div class="cta-row">
+      {% if site.squareClassLink %}
+      <a class="btn sk" href="{{ site.squareClassLink }}" target="_blank" rel="noopener">Sign up &amp; pay</a>
+      {% else %}
+      <a class="btn sk" href="/about/#contact">Sign up &amp; pay</a>
+      {% endif %}
+      <svg class="arrow" viewBox="0 0 120 70" aria-hidden="true"><path d="M110 8 C 70 -2, 20 20, 14 54"/><path d="M4 42 L 14 56 L 28 44"/></svg>
+      <span class="scrawl limited">class size is limited!</span>
+    </div>
+    <p class="small"><span class="ph">[class night, time &amp; venue]</span></p>
+  </div>
+  <div class="hero-photo">
+    <svg class="doodle hide-m" style="left:-54px;top:30px;width:54px" viewBox="0 0 54 70" aria-hidden="true"><polyline points="30,2 6,38 26,38 18,68 48,26 28,26 38,2 30,2"/></svg>
+    <div class="scrap">
+      <div class="tape pink" style="top:-12px;left:30%;transform:rotate(-6deg)"></div>
+      <div class="paper portrait" data-torn="all">
+        <div class="xerox">
+          <img src="/assets/images/shawn-portrait-800.webp" srcset="/assets/images/shawn-portrait-480.webp 480w, /assets/images/shawn-portrait-800.webp 800w" sizes="(max-width: 900px) 80vw, 22rem" width="683" height="1024" alt="Shawn Carter, smiling, in a gray cap and gray T-shirt.">
+        </div>
+        <div class="cap">Your teacher: Shawn Carter</div>
+      </div>
+    </div>
+    <div class="sticker-note">6-week<br>class!</div>
+    <svg class="doodle" style="right:6px;bottom:-34px;width:84px" viewBox="0 0 84 60" aria-hidden="true"><path d="M2 30 Q 10 6 22 30 T 42 30 T 62 30 T 82 30" stroke="var(--hot)" stroke-width="6"/></svg>
+  </div>
+</section>
+</div>
+
+<div class="band-wrap">
+  <div class="band" data-torn="all">
+    <div><span>Classes</span><span>✱</span><span>Sudden Jest</span><span>✱</span><span>Shows around the region</span><span>✱</span><span>Book Shawn Carter</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+<section>
+  <div class="sec-head">
+    <h2>What’s on<svg class="under" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 Q 20 0 40 9 T 80 9 T 120 8 T 160 10 T 198 6"/></svg></h2>
+    <span class="scrawl">around the region</span>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <span class="tag">Date coming soon</span>
+      <div class="scrap">
+        <div class="tape" style="top:-14px;left:36%;transform:rotate(-5deg)"></div>
+        <div class="paper" data-torn="all">
+          <div class="art"><img src="/assets/images/sudden-jest-640.webp" width="640" height="640" alt="Sudden Jest title card."></div>
+          <h3>Sudden Jest</h3>
+          <p>Part trivia night, part comedy show, part fever dream. Comedians and audience members go head to head in a four-part night of laughs. Shawn Carter hosts.</p>
+          <a class="more" href="/sudden-jest/">How it works →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="scrap">
+        <div class="tape pink" style="top:-14px;left:12%;transform:rotate(7deg)"></div>
+        <div class="paper" data-torn="all">
+          <div class="xerox plain framed"><img src="/assets/images/private-crowd-960.webp" srcset="/assets/images/private-crowd-640.webp 640w, /assets/images/private-crowd-960.webp 960w" sizes="(max-width: 900px) 100vw, 22rem" width="960" height="578" alt="Guests seated at a private event Blue Ridge Comedy helped produce."></div>
+          <h3>Shows around the region</h3>
+          <p>The club has closed. Blue Ridge Comedy still books comics and produces the show in a space you already have: a rented event space, a company office, or a theater at your college.</p>
+          <a class="more" href="/events/">Book a private show →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <span class="tag b">Coming soon</span>
+      <div class="scrap">
+        <div class="tape" style="top:-14px;right:14%;transform:rotate(4deg)"></div>
+        <div class="paper" data-torn="all">
+          <div class="xerox blue framed"><img src="/assets/images/stage-audience-1200.webp" srcset="/assets/images/stage-audience-800.webp 800w, /assets/images/stage-audience-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 22rem" width="1200" height="555" alt="A comic on the Blue Ridge Comedy stage, with the audience seated in front."></div>
+          <h3>Blue Ridge Comedy Festival</h3>
+          <p>The Blue Ridge Comedy Festival will return — details coming soon.</p>
+          <a class="more" href="/festival/">Stay in the loop →</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
-<div class="home">
-  <nav class="home-choices" aria-label="Explore">
-    <a href="/classes/">
-      <img src="/assets/images/shawn-stage-640.webp" alt="" width="531" height="400" decoding="async">
-      <span>Classes</span>
-      <small>Stand-up classes</small>
-    </a>
-    <a href="/events/">
-      <img src="/assets/images/private-crowd-640.webp" alt="" width="640" height="385" loading="lazy" decoding="async">
-      <span>Events</span>
-      <small>Shows around the region</small>
-    </a>
-    <a href="/festival/">
-      <img src="/assets/images/stage-audience-800.webp" alt="" width="800" height="370" loading="lazy" decoding="async">
-      <span>Festival</span>
-      <small>Coming soon</small>
-    </a>
-    <a href="/sudden-jest/">
-      <img src="/assets/images/sudden-jest-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-      <span>Sudden Jest</span>
-      <small>A comedy game show</small>
-    </a>
-  </nav>
-
-  <p class="home-quiet">
-    <a href="/book-shawn-carter/">Book Shawn Carter</a>
-    <span aria-hidden="true">·</span>
-    <a href="/about/#contact">Contact</a>
-  </p>
+<section class="duo">
+  <div class="book">
+    <div class="scrap">
+      <div class="paper" data-torn="all">
+        <img src="/assets/images/boston-to-bristol.webp" width="600" height="600" alt="Boston to Bristol album cover">
+        <div>
+          <h2>Book Shawn</h2>
+          <p>Stand-up for a club, theater, festival, corporate event, or private party. Hosting and MC work too.</p>
+          <a class="btn sk" href="/book-shawn-carter/#booking">Request a booking</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="news">
+    <div class="scrap">
+      <div class="tape" style="top:-14px;left:40%;transform:rotate(-3deg)"></div>
+      <div class="paper" data-torn="all">
+        <h2>Get the dates</h2>
+        <p>Email for class news, the festival, and Sudden Jest dates.</p>
+        {% include "partials/newsletter.njk" %}
+      </div>
+    </div>
+  </div>
+</section>
 </div>
