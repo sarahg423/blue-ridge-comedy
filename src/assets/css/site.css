@@ -601,12 +601,14 @@ button.btn-sky:active {
 .band div {
   display: flex;
   justify-content: center;
-  gap: 26px;
+  gap: 0.55em;
   font-family: var(--display);
-  font-size: clamp(22px, 3vw, 38px);
+  font-size: clamp(16px, 1.45vw, 26px);
   text-transform: uppercase;
   white-space: nowrap;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  width: max-content;
+  min-width: 100%;
   padding: 0 14px;
 }
 
@@ -1059,12 +1061,18 @@ textarea {
   border: 0;
   padding: 8px 0;
   min-height: 44px;
-  color: var(--hot);
+  color: var(--ink);
   font: inherit;
   font-size: 20px;
   cursor: pointer;
   text-decoration: underline;
+  text-decoration-color: var(--hot);
+  text-decoration-thickness: 3px;
   text-underline-offset: 3px;
+}
+
+.site-footer .show-email {
+  color: var(--hot);
 }
 
 .footer-news {
@@ -1146,14 +1154,6 @@ textarea {
   object-position: center 18%;
   border: 3px solid var(--ink);
   filter: none;
-}
-
-.class-banner-title {
-  font-family: var(--display);
-  font-size: clamp(32px, 4vw, 48px);
-  line-height: 1;
-  margin: 0 0 8px;
-  text-transform: uppercase;
 }
 
 .class-banner-line {
@@ -1242,9 +1242,20 @@ textarea {
     font-size: 24px;
   }
 
+  .band {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .band::-webkit-scrollbar {
+    display: none;
+  }
+
   .band div {
-    white-space: normal;
+    font-size: 20px;
     justify-content: flex-start;
+    width: max-content;
+    min-width: 100%;
   }
 }
 
