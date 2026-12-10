@@ -3,7 +3,7 @@ layout: base.njk
 title: "Comedy Classes in Bristol, TN | Blue Ridge Comedy"
 description: "Stand-Up Comedy 101 with Shawn Carter starts January 6, 2027. Six weeks, $150 limited-time price, and a graduation show."
 permalink: /classes/
-ogImage: /assets/images/classes-banner.jpg
+ogImage: /assets/images/shawn-portrait-800.webp
 ---
 <section class="page-hero">
   <div class="wrap">
@@ -15,7 +15,18 @@ ogImage: /assets/images/classes-banner.jpg
 
 <section class="section">
   <div class="wrap">
-    <img class="banner" src="/assets/images/classes-banner-1140.webp" srcset="/assets/images/classes-banner-800.webp 800w, /assets/images/classes-banner-1140.webp 1140w" sizes="(max-width: 860px) 100vw, 40rem" width="1140" height="400" alt="Shawn Carter on stage beside the words Comedy Classes, taught by comedian Shawn Carter.">
+    <div class="class-banner">
+      <img src="/assets/images/shawn-portrait-800.webp" srcset="/assets/images/shawn-portrait-480.webp 480w, /assets/images/shawn-portrait-800.webp 800w" sizes="(max-width: 700px) 100vw, 22rem" width="683" height="1024" alt="Shawn Carter, smiling, in a gray cap and gray T-shirt.">
+      <div class="class-banner-copy">
+        <p class="class-banner-title">Comedy Classes</p>
+        <p class="class-banner-line">Taught by comedian Shawn Carter!</p>
+        {% if site.squareClassLink %}
+        <a class="btn" href="{{ site.squareClassLink }}" target="_blank" rel="noopener">Register today</a>
+        {% else %}
+        <a class="btn" href="/about/#contact">Register today</a>
+        {% endif %}
+      </div>
+    </div>
     <div class="facts">
       <div class="fact"><span>Course</span><strong>Stand-Up Comedy 101</strong></div>
       <div class="fact"><span>Starts</span><strong>January 6, 2027</strong></div>

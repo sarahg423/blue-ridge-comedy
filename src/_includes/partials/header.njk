@@ -4,8 +4,7 @@
       <img src="/assets/images/logo-circle.png" alt="" width="447" height="447">
       <span>Blue Ridge<br>Comedy</span>
     </a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle">
-    <label class="menu" for="nav-toggle">Menu</label>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Primary">
       <ul>
         <li><a href="/classes/" {% if page.url == "/classes/" %}aria-current="page"{% endif %}>Classes</a></li>

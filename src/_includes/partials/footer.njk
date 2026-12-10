@@ -1,20 +1,20 @@
-{% if page.url != "/" %}
-<div class="footer-news">
-  <div class="wrap">
-    <div class="news">
-      <div class="scrap">
-        <div class="tape" style="top:-14px;left:40%;transform:rotate(-3deg)"></div>
-        <div class="paper" data-torn="all">
-          <h2>Get the dates</h2>
-          <p>Email for class news, the festival, and Sudden Jest dates.</p>
-          {% include "partials/newsletter.njk" %}
+<footer class="site-footer">
+  {% if page.url != "/" %}
+  <div class="footer-news">
+    <div class="wrap">
+      <div class="news">
+        <div class="scrap">
+          <div class="tape" style="top:-14px;left:40%;transform:rotate(-3deg)"></div>
+          <div class="paper" data-torn="all">
+            <h2>Get the dates</h2>
+            <p>Email for class news, the festival, and Sudden Jest dates.</p>
+            {% include "partials/newsletter.njk" %}
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
-{% endif %}
-<footer class="site-footer">
+  {% endif %}
   <div class="wrap foot">
     <div>
       <p>© 2026 Blue Ridge Comedy. Classes and shows around the region. <a href="/blue-ridge-comedy-club/">The club has closed.</a></p>

@@ -1,8 +1,8 @@
 <form id="newsletter" method="post" action="https://app.kit.com/forms/10313772/subscriptions">
   <label class="sr-only" for="newsletter-email">Email</label>
-  <input id="newsletter-email" type="email" name="email_address" required autocomplete="email" placeholder="you@example.com" aria-label="Email">
+  <input id="newsletter-email" type="email" name="email_address" required autocomplete="email" placeholder="you@example.com">
   <button class="btn ink sk" type="submit">Subscribe</button>
-  <p class="form-status" role="status" hidden></p>
+  <p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
 </form>
 <script>
   (function () {
@@ -12,8 +12,8 @@
     var button = form.querySelector("button[type=submit]");
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      status.hidden = true;
-      status.classList.remove("is-error");
+      status.textContent = "";
+      status.classList.remove("is-error", "is-set");
       button.disabled = true;
       fetch(form.action, {
         method: "POST",
@@ -22,12 +22,11 @@
       }).then(function (response) {
         if (!response.ok) throw new Error("signup failed");
         status.textContent = "Almost there! Check your email to confirm your subscription.";
-        status.hidden = false;
+        status.classList.add("is-set");
         form.reset();
       }).catch(function () {
         status.textContent = "We couldn’t sign you up just now. Please try again.";
-        status.classList.add("is-error");
-        status.hidden = false;
+        status.classList.add("is-error", "is-set");
       }).then(function () {
         button.disabled = false;
       });

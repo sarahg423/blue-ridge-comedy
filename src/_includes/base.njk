@@ -28,10 +28,7 @@
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&family=Patrick+Hand&family=Caveat+Brush&display=swap" rel="stylesheet">
-  {% if ransom %}
-  <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Special+Elite&text=PRETTY%20FUNNY%3F&display=swap" rel="stylesheet">
-  {% endif %}
+  <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700&family=Patrick+Hand&family=Caveat+Brush&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
   <script type="application/ld+json">
   {
@@ -76,6 +73,16 @@
         });
       });
     })();
+    (function () {
+      var menu = document.querySelector(".menu");
+      var nav = document.getElementById("site-nav");
+      if (!menu || !nav) return;
+      menu.addEventListener("click", function () {
+        var open = menu.getAttribute("aria-expanded") === "true";
+        menu.setAttribute("aria-expanded", open ? "false" : "true");
+        nav.classList.toggle("is-open", !open);
+      });
+    })();
   </script>
   <script>
     (function () {
@@ -94,25 +101,6 @@
         for (i = n; i >= 0; i--) pts.push((i / n * 100).toFixed(1) + "% calc(100% - " + j(7) + ")");
         for (i = 8; i >= 0; i--) pts.push(j(6) + " " + (i / 8 * 100).toFixed(1) + "%");
         el.style.clipPath = "polygon(" + pts.join(",") + ")";
-      });
-      document.querySelectorAll("[data-ransom]").forEach(function (el) {
-        var last = -1;
-        el.dataset.ransom.split(" ").forEach(function (word) {
-          var wrap = document.createElement("span");
-          wrap.className = "w";
-          word.split("").forEach(function (ch) {
-            var letter = document.createElement("i");
-            var k;
-            do { k = Math.floor(rnd() * 5); } while (k === last);
-            last = k;
-            letter.className = "r" + k;
-            letter.textContent = ch;
-            letter.style.transform = "rotate(" + ((rnd() * 8 - 4).toFixed(1)) + "deg) translateY(" + ((rnd() * 6 - 3).toFixed(1)) + "px)";
-            letter.style.fontSize = (0.92 + rnd() * 0.2).toFixed(2) + "em";
-            wrap.appendChild(letter);
-          });
-          el.appendChild(wrap);
-        });
       });
       var turbulenceA = document.getElementById("t1");
       var turbulenceB = document.getElementById("t2");
