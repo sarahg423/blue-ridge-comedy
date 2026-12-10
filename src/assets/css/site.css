@@ -598,10 +598,15 @@ button.btn-sky:active {
   position: relative;
 }
 
-.band div {
+.band div,
+.band-line {
   display: flex;
   justify-content: center;
+  align-items: baseline;
   gap: 0.55em;
+}
+
+.band div {
   font-family: var(--display);
   font-size: clamp(16px, 1.45vw, 26px);
   text-transform: uppercase;
@@ -612,14 +617,19 @@ button.btn-sky:active {
   padding: 0 14px;
 }
 
-.band span:nth-child(even) {
+.band-line {
+  display: contents;
+}
+
+.band-star {
   color: var(--hot);
 }
 
-.band span:nth-child(3n) {
+.band-note {
   font-family: var(--note);
   text-transform: none;
 }
+
 
 .sec-head {
   display: flex;
@@ -1242,20 +1252,42 @@ textarea {
     font-size: 24px;
   }
 
-  .band {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
+}
 
-  .band::-webkit-scrollbar {
-    display: none;
+@media (max-width: 767px) {
+  .band {
+    overflow: hidden;
   }
 
   .band div {
-    font-size: 20px;
-    justify-content: flex-start;
-    width: max-content;
-    min-width: 100%;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    font-size: clamp(11.5px, 3.4vw, 14px);
+    gap: 1px;
+    padding: 2px 8px;
+  }
+
+  .band-line {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    max-width: 100%;
+    gap: 0.28em;
+    white-space: nowrap;
+  }
+
+  .band-line span {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .band div {
+    font-size: 10.5px;
   }
 }
 
